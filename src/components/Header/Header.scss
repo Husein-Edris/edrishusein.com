@@ -222,6 +222,14 @@ $nav-collapse: 1279px;
         @include button-size('md');
         font-size: $font-size-lg;
         margin-top: $spacing-sm;
+        transition: background-color $transition-base, color $transition-base;
+
+        &:hover:not(:disabled),
+        &:focus-visible {
+          transform: none;
+          box-shadow: none;
+          filter: none;
+        }
       }
     }
   }
@@ -292,6 +300,16 @@ $nav-collapse: 1279px;
             @include button-secondary;
             @include button-size('sm');
             padding: $spacing-sm $spacing-lg;
+            // Fill only, like the other nav links: no lift, scale or shadow
+            // from the button mixin (Edris 2026-12-06: too bouncy).
+            transition: background-color $transition-base, color $transition-base;
+
+            &:hover:not(:disabled),
+            &:focus-visible {
+              transform: none;
+              box-shadow: none;
+              filter: none;
+            }
 
             &::after {
               display: none;

@@ -5,7 +5,7 @@ describe('resolveHeroContent', () => {
   it('renders the code defaults when no CMS data exists', () => {
     expect(resolveHeroContent(undefined)).toEqual({
       eyebrow: 'Servus from Dornbirn 👋 🇦🇹',
-      heading: 'Websites built with Gründlichkeit. Fixed properly, planned ahead.',
+      heading: 'Agency-quality work without the agency bill. Websites, web apps and AI, straight from the developer.',
       primaryCta: { label: 'Email me', url: 'mailto:kontakt@edrishusein.com' },
       secondaryCta: { label: 'See all projects', url: '/projects' },
     });
@@ -40,7 +40,7 @@ describe('resolveHeroContent on German pages', () => {
   it('renders German defaults and links site paths to the German pages', () => {
     expect(resolveHeroContent(undefined, 'de')).toEqual({
       eyebrow: 'Servus aus Dornbirn 👋 🇦🇹',
-      heading: 'Websites mit Gründlichkeit gebaut. Sauber repariert, vorausschauend geplant.',
+      heading: 'Agentur-Qualität ohne Agentur-Rechnung. Websites, Web-Apps und KI, direkt vom Entwickler.',
       primaryCta: { label: 'E-Mail schreiben', url: 'mailto:kontakt@edrishusein.com' },
       secondaryCta: { label: 'Alle Projekte ansehen', url: '/de/projects' },
     });

@@ -41,7 +41,7 @@
   }
 }
 
-// Homepage opening (hero + testimonials) over one shared scene.
+// Homepage opening (hero + testimonials + services) over one shared scene.
 .hero-band {
   position: relative;
   isolation: isolate;
@@ -53,7 +53,8 @@
   }
 
   .hero,
-  .testimonials {
+  .testimonials,
+  .services-index {
     background-color: transparent;
   }
 

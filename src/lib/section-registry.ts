@@ -1,10 +1,11 @@
 // Section registry for dynamic section rendering
-import { HomepageSections, TransformedProject, InfoCardData } from '@/src/types/wordpress';
+import { HomepageSections, TransformedProject, InfoCardData, ServicesSection } from '@/src/types/wordpress';
 import { buildHeroCopyLinks, buildHeroFrames } from '@/src/lib/hero-frames';
 import { cmsText } from '@/src/lib/cms-text';
 import { localePath } from '@/src/lib/i18n/paths';
 import { DEFAULT_LANG, type Lang } from '@/src/lib/i18n/lang';
-import { servicePath } from '@/src/lib/services';
+import { plainText, servicePath } from '@/src/lib/services';
+import type { ServiceIndexRow } from '@/src/components/ServicesIndex/ServicesIndex';
 import type { Service } from '@/src/lib/transform/transformService';
 
 // Code defaults of the homepage teaser cards and the notebook section, shown
@@ -18,6 +19,8 @@ const HOME_DEFAULTS = {
     notebookTitle: 'NOTEBOOK',
     notebookViewAll: 'VIEW ALL ARTICLES',
     servicesTitle: 'SERVICES',
+    servicesExtraTitle: 'Web apps & AI',
+    servicesExtraText: 'An idea for a tool, a portal or an AI feature? We work out together if it is worth building.',
     untitledProject: 'Untitled Project',
     untitledPost: 'Untitled Post',
     noDescription: 'No description available',
@@ -30,6 +33,8 @@ const HOME_DEFAULTS = {
     notebookTitle: 'NOTIZBUCH',
     notebookViewAll: 'ALLE ARTIKEL ANSEHEN',
     servicesTitle: 'LEISTUNGEN',
+    servicesExtraTitle: 'Web-Apps & KI',
+    servicesExtraText: 'Eine Idee für ein Tool, ein Portal oder eine KI-Funktion? Wir klären gemeinsam, ob sich der Bau lohnt.',
     untitledProject: 'Projekt ohne Titel',
     untitledPost: 'Beitrag ohne Titel',
     noDescription: 'Keine Beschreibung vorhanden',
@@ -37,7 +42,7 @@ const HOME_DEFAULTS = {
 } as const;
 
 // Component types
-export type ComponentType = 'hero' | 'about' | 'projects' | 'infocards' | 'testimonials' | 'contact';
+export type ComponentType = 'hero' | 'about' | 'projects' | 'infocards' | 'services' | 'testimonials' | 'contact';
 
 // Section configuration type
 export interface SectionConfig {
@@ -88,13 +93,27 @@ export class SectionTransformers {
     }));
   }
 
-  /** Service CPT entries as link cards to their pages in `lang`. */
-  static transformServices(services: Service[], lang: Lang = DEFAULT_LANG): InfoCardData[] {
-    return services.map((service) => ({
+  /**
+   * Rows of the homepage services index: one per service (excerpt as plain
+   * text), then the extra row from the homepage ACF group, code text as fallback.
+   */
+  static transformServiceRows(
+    services: Service[],
+    section: ServicesSection | undefined,
+    lang: Lang = DEFAULT_LANG
+  ): ServiceIndexRow[] {
+    const text = HOME_DEFAULTS[lang];
+    const serviceRows = services.map((service) => ({
       title: service.title,
-      description: service.excerpt,
+      description: plainText(service.excerpt),
       link: servicePath(service, lang),
     }));
+    const extraRow = {
+      title: cmsText(section?.extraTitle, text.servicesExtraTitle),
+      description: cmsText(section?.extraText, text.servicesExtraText),
+      link: localePath(cmsText(section?.extraUrl, '/contact'), lang),
+    };
+    return [...serviceRows, extraRow];
   }
 
   static createStaticInfoCards(lang: Lang = DEFAULT_LANG): InfoCardData[] {
@@ -168,13 +187,10 @@ export class SectionFactory {
     const servicesSection =
       services.length > 0
         ? [
-            createSectionConfig('services', 'infocards', {
-              skin: 'default',
-              variant: 'dark',
+            createSectionConfig('services', 'services', {
               sectionTitle: cmsText(homepageData?.servicesSection?.title, text.servicesTitle),
               intro: homepageData?.servicesSection?.text?.trim() ?? '',
-              columns: 3,
-              cards: SectionTransformers.transformServices(services, lang),
+              rows: SectionTransformers.transformServiceRows(services, homepageData?.servicesSection, lang),
               viewMoreLink: localePath('/services', lang),
               lang
             }, 2.5),

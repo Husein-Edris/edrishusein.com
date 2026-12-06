@@ -202,7 +202,7 @@ function Card({ card, skin, variant, labels, text }: CardProps) {
   return <LinkCard card={card} skin={skin} variant={variant} />;
 }
 
-function ViewMore({ href, text, fallback, className }: { href: string; text?: string; fallback: string; className: string }) {
+export function ViewMore({ href, text, fallback, className }: { href: string; text?: string; fallback: string; className: string }) {
   return (
     <div className={`view-more-inline ${className}`}>
       <Link href={href} className="view-more-link">

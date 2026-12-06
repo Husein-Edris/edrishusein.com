@@ -1,0 +1,145 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+// Editorial index of the homepage services. Section padding, header, intro and
+// VIEW MORE links come from .info-cards (InfoCards.scss).
+
+$index-accent: #F6A428; // same orange as /icons/arrow-active.svg
+$index-rule: rgba(255, 255, 255, 0.14);
+$index-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+$index-duration: 350ms;
+$index-description-max: 6em;
+
+.services-index {
+  // .info-cards has no background of its own; the dark skin set it before.
+  background-color: $primary-color;
+  // Sits right under the testimonials, which end in empty space of their own.
+  padding-top: $spacing-2xl;
+
+  @include mobile {
+    padding-top: $spacing-lg;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid $index-rule;
+  }
+
+  &__item {
+    border-bottom: 1px solid $index-rule;
+  }
+
+  &__link {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: $spacing-lg;
+    min-height: 44px;
+    padding: 28px 0;
+    color: $white;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid $index-accent;
+      outline-offset: 4px;
+      border-radius: $border-radius-sm;
+    }
+
+    @include mobile {
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      gap: 12px;
+      padding: $spacing-lg 0;
+    }
+  }
+
+  &__number {
+    align-self: start;
+    padding-top: 0.6em;
+    font-family: $font-family-syncopate;
+    font-size: 13px;
+    color: $color-beige;
+    letter-spacing: 0.05em;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    font-family: $font-family-syncopate;
+    font-weight: $font-weight-bold;
+    font-size: clamp(22px, 3.4vw, 44px);
+    line-height: 1.1;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    transition: color $index-duration $index-ease, transform $index-duration $index-ease;
+  }
+
+  &__description {
+    margin: $spacing-sm 0 0;
+    max-width: 60ch;
+    color: $text-light-gray;
+    font-size: $font-size-base;
+    line-height: $line-height-base;
+  }
+
+  &__arrow {
+    width: 44px;
+    height: auto;
+    transition: transform $index-duration $index-ease;
+
+    @include mobile {
+      width: 32px;
+    }
+  }
+
+  &__link:hover &__title,
+  &__link:focus-visible &__title {
+    color: $index-accent;
+    transform: translateX(12px);
+  }
+
+  &__link:hover &__arrow,
+  &__link:focus-visible &__arrow {
+    transform: translateX(8px);
+  }
+
+  // Mouse and trackpad: the description opens on hover or keyboard focus.
+  // Touch screens, phones and reduced motion keep it always visible.
+  @media (hover: hover) and (min-width: #{$mobile + 1px}) and (prefers-reduced-motion: no-preference) {
+    &__description {
+      max-height: 0;
+      margin-top: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition:
+        max-height $index-duration $index-ease,
+        margin-top $index-duration $index-ease,
+        opacity $index-duration $index-ease;
+    }
+
+    &__link:hover &__description,
+    &__link:focus-visible &__description {
+      max-height: $index-description-max;
+      margin-top: $spacing-sm;
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__title,
+    &__arrow {
+      transition: color $index-duration $index-ease;
+    }
+
+    &__link:hover &__title,
+    &__link:focus-visible &__title,
+    &__link:hover &__arrow,
+    &__link:focus-visible &__arrow {
+      transform: none;
+    }
+  }
+}

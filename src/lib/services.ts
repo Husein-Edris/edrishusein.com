@@ -129,7 +129,8 @@ function featuredImage(item: RelatedRestItem): ServiceLinkImage | null {
   return { url: sourceUrl, alt: altText, width: mediaDetails.width, height: mediaDetails.height };
 }
 
-const plainText = (html: string): string => decodeEntities(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+/** HTML (e.g. a rendered excerpt) as one line of plain text. */
+export const plainText = (html: string): string => decodeEntities(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 /**
  * The items behind one relationship field, in the order the editor set. Only the
