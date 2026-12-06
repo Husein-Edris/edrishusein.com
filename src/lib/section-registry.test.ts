@@ -593,23 +593,82 @@ describe('SectionFactory services section', () => {
     expect(result).toHaveLength(6);
   });
 
-  it('links each service card to its page in the page language, right after the testimonials', () => {
+  it('lists each service as a row linking to its page in the page language, right after the testimonials', () => {
     const en = SectionFactory.createHomepageSections(mockHomepageSections, mockProjectsResponse, mockPostsResponse, 'en', services);
     const section = en.find((s) => s.id === 'services');
-    const cards = section?.props.cards as Array<{ title: string; link: string; description: string }>;
+    const rows = section?.props.rows as Array<{ title: string; link: string; description: string }>;
 
     expect(en).toHaveLength(7);
-    expect(cards.map((card) => card.link)).toEqual(['/services/website-development', '/services/website-redesign']);
-    expect(cards[0]).toMatchObject({ title: 'Website development', description: '<p>Website development teaser</p>' });
+    expect(section?.component).toBe('services');
+    expect(rows).toHaveLength(3);
+    expect(rows.slice(0, 2).map((row) => row.link)).toEqual(['/services/website-development', '/services/website-redesign']);
+    expect(rows[0]).toEqual({
+      title: 'Website development',
+      description: 'Website development teaser',
+      link: '/services/website-development',
+    });
     expect(section?.props.viewMoreLink).toBe('/services');
 
     const order = [...en].sort((a, b) => a.order - b.order).map((s) => s.id);
     expect(order.slice(0, 3)).toEqual(['hero', 'testimonials', 'services']);
 
     const de = SectionFactory.createHomepageSections(mockHomepageSections, mockProjectsResponse, mockPostsResponse, 'de', services);
-    const deCards = de.find((s) => s.id === 'services')?.props.cards as Array<{ link: string }>;
-    expect(deCards.map((card) => card.link)).toEqual(['/de/services/website-erstellen-lassen', '/de/services/website-relaunch']);
+    const deRows = de.find((s) => s.id === 'services')?.props.rows as Array<{ link: string }>;
+    expect(deRows.map((row) => row.link)).toEqual([
+      '/de/services/website-erstellen-lassen',
+      '/de/services/website-relaunch',
+      '/de/contact',
+    ]);
     expect(de.find((s) => s.id === 'services')?.props.viewMoreLink).toBe('/de/services');
+  });
+
+  it('strips the excerpt HTML and decodes entities for the row description', () => {
+    const rows = SectionTransformers.transformServiceRows(
+      [{ ...services[0], excerpt: '<p>Fast &amp; <strong>secure</strong>\n sites</p>' } as Service],
+      undefined,
+      'en',
+    );
+    expect(rows[0].description).toBe('Fast & secure sites');
+  });
+
+  it('ends with the extra row, code defaults while the CMS fields are empty', () => {
+    const en = SectionFactory.createHomepageSections(mockHomepageSections, undefined, undefined, 'en', services);
+    const enRows = en.find((s) => s.id === 'services')?.props.rows as Array<{ title: string; link: string; description: string }>;
+    expect(enRows[2]).toEqual({
+      title: 'Web apps & AI',
+      description: 'An idea for a tool, a portal or an AI feature? We work out together if it is worth building.',
+      link: '/contact',
+    });
+
+    const de = SectionFactory.createHomepageSections(
+      { ...mockHomepageSections, servicesSection: { title: '', text: '', extraTitle: ' ', extraText: '', extraUrl: '' } },
+      undefined,
+      undefined,
+      'de',
+      services,
+    );
+    const deRows = de.find((s) => s.id === 'services')?.props.rows as Array<{ title: string; link: string; description: string }>;
+    expect(deRows[2]).toEqual({
+      title: 'Web-Apps & KI',
+      description: 'Eine Idee für ein Tool, ein Portal oder eine KI-Funktion? Wir klären gemeinsam, ob sich der Bau lohnt.',
+      link: '/de/contact',
+    });
+  });
+
+  it('takes the extra row from the homepage ACF group when filled', () => {
+    const filled = SectionFactory.createHomepageSections(
+      {
+        ...mockHomepageSections,
+        servicesSection: { extraTitle: 'Custom tools', extraText: 'Ask me.', extraUrl: '/projects' },
+      },
+      undefined,
+      undefined,
+      'de',
+      services,
+    );
+    const rows = filled.find((s) => s.id === 'services')?.props.rows as Array<{ title: string; link: string; description: string }>;
+    expect(rows).toHaveLength(3);
+    expect(rows[2]).toEqual({ title: 'Custom tools', description: 'Ask me.', link: '/de/projects' });
   });
 
   it('takes title and text from the homepage ACF group, the code title only as fallback', () => {

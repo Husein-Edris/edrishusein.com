@@ -33,7 +33,7 @@ interface HomeAcfFields {
   techstack_section?: { title?: string; description?: string; featured_image?: RestMedia };
   notebook_section?: { title?: string; view_all_label?: string; view_all_url?: string };
   contact_section?: { sub_title?: string; title?: string; email?: string };
-  services_section?: { title?: string; text?: string };
+  services_section?: { title?: string; text?: string; extra_title?: string; extra_text?: string; extra_url?: string };
 }
 
 /**
@@ -103,6 +103,9 @@ export function transformHomepage(page: { acf_fields?: unknown }, lang: Lang = '
       // Blank values fall back in SectionFactory (src/lib/section-registry.ts).
       title: services.title ?? '',
       text: services.text ?? '',
+      extraTitle: services.extra_title ?? '',
+      extraText: services.extra_text ?? '',
+      extraUrl: services.extra_url ?? '',
     },
     contactSection: {
       subTitle: contact.sub_title ?? '',

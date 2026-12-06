@@ -15,7 +15,7 @@ web
 Portfolio and lead source of Edris Husein, a freelance web developer in Dornbirn, Austria. It shows real work (case studies, articles, testimonials) and turns a visitor into an enquiry through /contact. Success: a qualified enquiry, or a hiring contact, from someone who understood what he does and trusts the proof.
 
 ## Positioning
-One developer who writes the code himself and talks to the client directly, without a project manager in between. The client owns the result: domain, hosting and admin account in their name, and they can edit their own content. Fixed price for a defined scope, progress shown on a test site before launch. Generic web and solutions developer: WordPress for most business sites, Next.js or Laravel for web apps. Most of his day-to-day work is fixing and maintaining sites someone else built.
+One developer who writes the code himself and talks to the client directly, without a project manager in between. The client owns the result: domain, hosting and admin account in their name, and they can edit their own content. Fixed price for a defined scope, progress shown on a test site before launch. Generic web and solutions developer, also as a consultant: WordPress for most business sites, Next.js or Laravel for web apps, and advice on which web or AI idea is worth building. Homepage headline (2026-12-05): "Agency-quality work without the agency bill", the cost of an agency (overhead, project manager) is the contrast. Most of his day-to-day work is fixing and maintaining sites someone else built.
 
 ## Operating Context
 - Headless WordPress (cms.edrishusein.com, ACF Pro) feeds a Next.js 16 site; every visible text is an ACF field with a code fallback.
@@ -23,7 +23,7 @@ One developer who writes the code himself and talks to the client directly, with
 - Visitors arrive from search and from shared links; contact must be one tap away (email or WhatsApp with a prefilled message, 2026-11-01).
 
 ## Capabilities and Constraints
-- Services: website development, website redesign/relaunch, WordPress maintenance.
+- Services: website development, website redesign/relaunch, WordPress maintenance, web apps, consulting on web and AI ideas (added 2026-12-05; no service page yet for the last two).
 - No page-builder framing (never mention Elementor). The Austrian and Swiss agencies stay unnamed; exception: the employer testimonial names its agency.
 - No prices, no hourly rate on the site.
 - Never "Upwork". No ratings or star scores on testimonials, no dates.
@@ -36,7 +36,7 @@ One developer who writes the code himself and talks to the client directly, with
 - Case studies (CMS project CPT) with real screenshots: illwerke vkw, Vorarlberg state hospitals (VLKH), FHE Gastro, Dr. Hamza dental practice, Martina Velmeden, Beschützerbox, der-raeumprofi.at.
 - Testimonials (CMS testimonial CPT), toned not verbatim; originals in `docs/testimonials-2026-10-12.md`.
 - Sourced claims table for service copy: `docs/services-copy-2026-11.md`.
-- Absent and never to be invented: client counts beyond "more than 200 client sites maintained for a Swiss agency", conversion or speed multipliers, prices, awards.
+- Absent and never to be invented: client counts beyond "more than 200 client sites maintained for a Swiss agency", conversion or speed multipliers, prices, awards. No AI project or case study exists yet (2026-12-05): name AI as an offer, never as past work.
 
 ## Product Principles
 1. Proof over promises: show real sites and real client words, only measured numbers.

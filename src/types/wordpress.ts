@@ -136,6 +136,10 @@ export interface ContactSection {
 export interface ServicesSection {
   title?: string;
   text?: string;
+  /** Last row of the homepage services list (blank values fall back in SectionFactory). */
+  extraTitle?: string;
+  extraText?: string;
+  extraUrl?: string;
 }
 
 export interface HomepageSections {

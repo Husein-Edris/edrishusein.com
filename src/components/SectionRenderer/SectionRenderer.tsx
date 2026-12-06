@@ -3,6 +3,7 @@ import { SectionConfig } from '@/src/lib/section-registry';
 import Hero from '@/src/components/Hero/Hero';
 import About from '@/src/components/about/about';
 import InfoCards from '@/src/components/InfoCards/InfoCards';
+import ServicesIndex from '@/src/components/ServicesIndex/ServicesIndex';
 import Contact from '@/src/components/Contact/Contact';
 import Testimonials from '@/src/components/Testimonials/Testimonials';
 import HeroScene from '@/src/components/HeroScene/HeroScene';
@@ -21,6 +22,7 @@ const COMPONENT_MAP = {
   about: About,
   projects: InfoCards,
   infocards: InfoCards,
+  services: ServicesIndex,
   contact: Contact,
   testimonials: Testimonials,
 } as const;

@@ -12,11 +12,14 @@ $testimonial-logo-max-width: 144px;
   background-color: $primary-color;
   border-top: 1px solid rgba($white, 0.12);
   padding: $spacing-4xl $container-padding;
+  // The quote cell already keeps the height of the longest quote, so the
+  // services section below starts close (Edris 2026-12-06: gap too big).
+  padding-bottom: $spacing-2xl;
   display: flex;
   justify-content: center;
 
   @include tablet {
-    padding: $spacing-3xl $container-padding-mobile;
+    padding: $spacing-3xl $container-padding-mobile $spacing-2xl;
   }
 
   @include mobile {
@@ -64,8 +67,9 @@ $testimonial-logo-max-width: 144px;
     }
   }
 
-  // All quotes share one grid cell, so the section keeps the height of the
-  // longest quote and the page below does not jump on Prev/Next.
+  // All quotes share one grid cell; only the shown quote takes space, so the
+  // section is as tall as that quote (Edris 2026-12-06: no empty reserve,
+  // the page below may move on Prev/Next).
   &__main {
     min-width: 0;
     display: grid;
@@ -134,16 +138,12 @@ $testimonial-logo-max-width: 144px;
   grid-area: 1 / 1;
   min-width: 0;
 
-  // Out of view and out of the accessibility tree, but still sizing the cell.
+  // Out of view, out of the accessibility tree and out of the layout.
   // A class, not [hidden]: Safari 27 did not restyle on the attribute change.
-  // Opacity plus its own layer as well: WebKit sometimes kept painting the old
-  // quote text after a visibility-only switch (seen in testing, names updated
-  // but the quote did not).
   will-change: opacity;
 
   &--off {
-    visibility: hidden;
-    opacity: 0;
+    display: none;
   }
 
   &__quote {

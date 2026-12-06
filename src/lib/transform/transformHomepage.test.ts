@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { transformHomepage } from './transformHomepage';
+import { localizeRestItem } from '../i18n/localize';
 
 const homeFixture = JSON.parse(
   readFileSync(resolve(__dirname, '__fixtures__/home.json'), 'utf-8'),
@@ -85,11 +86,42 @@ describe('transformHomepage', () => {
   });
 
   it('maps the services section group, empty while the CMS has no such fields', () => {
-    expect(result.servicesSection).toEqual({ title: '', text: '' });
+    expect(result.servicesSection).toEqual({ title: '', text: '', extraTitle: '', extraText: '', extraUrl: '' });
     const mapped = transformHomepage({
-      acf_fields: { services_section: { title: 'Services', text: 'What I build and look after.' } },
+      acf_fields: {
+        services_section: {
+          title: 'Services',
+          text: 'What I build and look after.',
+          extra_title: 'Web apps & AI',
+          extra_text: 'An idea for a tool?',
+          extra_url: '/contact',
+        },
+      },
     });
-    expect(mapped.servicesSection).toEqual({ title: 'Services', text: 'What I build and look after.' });
+    expect(mapped.servicesSection).toEqual({
+      title: 'Services',
+      text: 'What I build and look after.',
+      extraTitle: 'Web apps & AI',
+      extraText: 'An idea for a tool?',
+      extraUrl: '/contact',
+    });
+  });
+
+  it('takes the German extra row fields from their _de twins, English while a twin is empty', () => {
+    const page = {
+      acf_fields: {
+        services_section: {
+          extra_title: 'Web apps & AI',
+          extra_title_de: 'Web-Apps & KI',
+          extra_text: 'An idea for a tool?',
+          extra_text_de: '',
+          extra_url: '/contact',
+          extra_url_de: '',
+        },
+      },
+    };
+    const de = transformHomepage(localizeRestItem(page, 'de'), 'de');
+    expect(de.servicesSection).toMatchObject({ extraTitle: 'Web-Apps & KI', extraText: 'An idea for a tool?', extraUrl: '/contact' });
   });
 
   it('falls back to light defaults when acf_fields is absent', () => {
